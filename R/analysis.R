@@ -265,9 +265,12 @@ computeCentralityLocal <- function(net) {
   }, error = function(e) {
     as.vector(matrix(0, nrow = nrow(net), ncol = 1))
   })
+  # Information centrality is defined for undirected networks. Symmetrize the weighted network explicitly
+  # (average of both directions) so that the score does not depend on the order of the cell groups.
+  # `cmode = "lower"` copied the lower triangle onto the upper triangle and ignored the other half of the network.
+  net.sym <- (net + t(net))/2
   centr$info <- tryCatch({
-    sna::infocent(net, diag = T, rescale = T, cmode = "lower")
-    # sna::infocent(net, diag = T, rescale = T, cmode = "weak")
+    sna::infocent(net.sym, diag = T, rescale = T)
   }, error = function(e) {
     as.vector(matrix(0, nrow = nrow(net), ncol = 1))
   })
