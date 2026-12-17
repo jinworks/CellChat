@@ -23,9 +23,90 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// cpp_aggregate_triMean
+NumericMatrix cpp_aggregate_triMean(NumericMatrix data, IntegerVector group_int, int ngroups);
+RcppExport SEXP _CellChat_cpp_aggregate_triMean(SEXP dataSEXP, SEXP group_intSEXP, SEXP ngroupsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type group_int(group_intSEXP);
+    Rcpp::traits::input_parameter< int >::type ngroups(ngroupsSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_aggregate_triMean(data, group_int, ngroups));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_aggregate_triMean_boot
+NumericVector cpp_aggregate_triMean_boot(NumericMatrix data, IntegerVector group_int, int ngroups, IntegerMatrix permutation);
+RcppExport SEXP _CellChat_cpp_aggregate_triMean_boot(SEXP dataSEXP, SEXP group_intSEXP, SEXP ngroupsSEXP, SEXP permutationSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type data(dataSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type group_int(group_intSEXP);
+    Rcpp::traits::input_parameter< int >::type ngroups(ngroupsSEXP);
+    Rcpp::traits::input_parameter< IntegerMatrix >::type permutation(permutationSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_aggregate_triMean_boot(data, group_int, ngroups, permutation));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_outer_Pnull
+NumericVector cpp_outer_Pnull(NumericMatrix dataLavg_T, /* numCluster × nLR */     NumericMatrix dataRavg_T, /* numCluster × nLR */     NumericMatrix agonist_T, /* numCluster × nLR (ones if not agonist) */     NumericMatrix antagonist_T, /* numCluster × nLR (ones if not antagonist) */     int nLR, int numCluster, double Kh, double n);
+RcppExport SEXP _CellChat_cpp_outer_Pnull(SEXP dataLavg_TSEXP, SEXP dataRavg_TSEXP, SEXP agonist_TSEXP, SEXP antagonist_TSEXP, SEXP nLRSEXP, SEXP numClusterSEXP, SEXP KhSEXP, SEXP nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericMatrix >::type dataLavg_T(dataLavg_TSEXP);
+    Rcpp::traits::input_parameter< /* numCluster × nLR */     NumericMatrix >::type dataRavg_T(dataRavg_TSEXP);
+    Rcpp::traits::input_parameter< /* numCluster × nLR */     NumericMatrix >::type agonist_T(agonist_TSEXP);
+    Rcpp::traits::input_parameter< /* numCluster × nLR (ones if not agonist) */     NumericMatrix >::type antagonist_T(antagonist_TSEXP);
+    Rcpp::traits::input_parameter< /* numCluster × nLR (ones if not antagonist) */     int >::type nLR(nLRSEXP);
+    Rcpp::traits::input_parameter< int >::type numCluster(numClusterSEXP);
+    Rcpp::traits::input_parameter< double >::type Kh(KhSEXP);
+    Rcpp::traits::input_parameter< double >::type n(nSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_outer_Pnull(dataLavg_T, dataRavg_T, agonist_T, antagonist_T, nLR, numCluster, Kh, n));
+    return rcpp_result_gen;
+END_RCPP
+}
+// cpp_unified_inner
+NumericVector cpp_unified_inner(NumericVector boot_tensor, int ngenes, int ngroups, int nboot, IntegerVector Lflat, IntegerVector Loff, IntegerVector Rflat, IntegerVector Roff, IntegerVector Lcomplex, IntegerVector Rcomplex, IntegerVector coAflat, IntegerVector coAoff, IntegerVector coIflat, IntegerVector coIoff, IntegerVector agflat, IntegerVector agoff, IntegerVector antflat, IntegerVector antoff, NumericVector Pnull_arr, int nLR_active, double Kh, double n);
+RcppExport SEXP _CellChat_cpp_unified_inner(SEXP boot_tensorSEXP, SEXP ngenesSEXP, SEXP ngroupsSEXP, SEXP nbootSEXP, SEXP LflatSEXP, SEXP LoffSEXP, SEXP RflatSEXP, SEXP RoffSEXP, SEXP LcomplexSEXP, SEXP RcomplexSEXP, SEXP coAflatSEXP, SEXP coAoffSEXP, SEXP coIflatSEXP, SEXP coIoffSEXP, SEXP agflatSEXP, SEXP agoffSEXP, SEXP antflatSEXP, SEXP antoffSEXP, SEXP Pnull_arrSEXP, SEXP nLR_activeSEXP, SEXP KhSEXP, SEXP nSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type boot_tensor(boot_tensorSEXP);
+    Rcpp::traits::input_parameter< int >::type ngenes(ngenesSEXP);
+    Rcpp::traits::input_parameter< int >::type ngroups(ngroupsSEXP);
+    Rcpp::traits::input_parameter< int >::type nboot(nbootSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Lflat(LflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Loff(LoffSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Rflat(RflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Roff(RoffSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Lcomplex(LcomplexSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type Rcomplex(RcomplexSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type coAflat(coAflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type coAoff(coAoffSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type coIflat(coIflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type coIoff(coIoffSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type agflat(agflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type agoff(agoffSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type antflat(antflatSEXP);
+    Rcpp::traits::input_parameter< IntegerVector >::type antoff(antoffSEXP);
+    Rcpp::traits::input_parameter< NumericVector >::type Pnull_arr(Pnull_arrSEXP);
+    Rcpp::traits::input_parameter< int >::type nLR_active(nLR_activeSEXP);
+    Rcpp::traits::input_parameter< double >::type Kh(KhSEXP);
+    Rcpp::traits::input_parameter< double >::type n(nSEXP);
+    rcpp_result_gen = Rcpp::wrap(cpp_unified_inner(boot_tensor, ngenes, ngroups, nboot, Lflat, Loff, Rflat, Roff, Lcomplex, Rcomplex, coAflat, coAoff, coIflat, coIoff, agflat, agoff, antflat, antoff, Pnull_arr, nLR_active, Kh, n));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_CellChat_ComputeSNN", (DL_FUNC) &_CellChat_ComputeSNN, 2},
+    {"_CellChat_cpp_aggregate_triMean", (DL_FUNC) &_CellChat_cpp_aggregate_triMean, 3},
+    {"_CellChat_cpp_aggregate_triMean_boot", (DL_FUNC) &_CellChat_cpp_aggregate_triMean_boot, 4},
+    {"_CellChat_cpp_outer_Pnull", (DL_FUNC) &_CellChat_cpp_outer_Pnull, 8},
+    {"_CellChat_cpp_unified_inner", (DL_FUNC) &_CellChat_cpp_unified_inner, 22},
     {NULL, NULL, 0}
 };
 
