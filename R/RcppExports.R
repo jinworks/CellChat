@@ -5,3 +5,19 @@ ComputeSNN <- function(nn_ranked, prune) {
     .Call(`_CellChat_ComputeSNN`, nn_ranked, prune)
 }
 
+cpp_aggregate_triMean <- function(data, group_int, ngroups) {
+    .Call(`_CellChat_cpp_aggregate_triMean`, data, group_int, ngroups)
+}
+
+cpp_aggregate_triMean_boot <- function(data, group_int, ngroups, permutation) {
+    .Call(`_CellChat_cpp_aggregate_triMean_boot`, data, group_int, ngroups, permutation)
+}
+
+cpp_outer_Pnull <- function(dataLavg_T, dataRavg_T, agonist_T, antagonist_T, nLR, numCluster, Kh, n) {
+    .Call(`_CellChat_cpp_outer_Pnull`, dataLavg_T, dataRavg_T, agonist_T, antagonist_T, nLR, numCluster, Kh, n)
+}
+
+cpp_unified_inner <- function(boot_tensor, ngenes, ngroups, nboot, Lflat, Loff, Rflat, Roff, Lcomplex, Rcomplex, coAflat, coAoff, coIflat, coIoff, agflat, agoff, antflat, antoff, Pnull_arr, nLR_active, Kh, n) {
+    .Call(`_CellChat_cpp_unified_inner`, boot_tensor, ngenes, ngroups, nboot, Lflat, Loff, Rflat, Roff, Lcomplex, Rcomplex, coAflat, coAoff, coIflat, coIoff, agflat, agoff, antflat, antoff, Pnull_arr, nLR_active, Kh, n)
+}
+

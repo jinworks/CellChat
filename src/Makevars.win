@@ -1,0 +1,5 @@
+# OpenMP for the AutoZyme kernels in CellChatFast.cpp. R supplies the flags
+# for each platform; where it supplies none (Apple clang), the kernels run
+# serially (they guard their OpenMP use with #ifdef _OPENMP).
+PKG_CXXFLAGS = $(SHLIB_OPENMP_CXXFLAGS)
+PKG_LIBS = $(SHLIB_OPENMP_CXXFLAGS)
